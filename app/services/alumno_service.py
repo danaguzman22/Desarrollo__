@@ -42,12 +42,28 @@ class AlumnoService:
          plantilla=f'certificado_{tipo}',
          context=context
       )
+  
+  @staticmethod
+  def generar_ficha_alumno(id: int, tipo:str) -> BytesIO:
+     alumno = AlumnoRepository.buscar_alumno(id)
+     if not alumno:
+        return None
+     context = AlumnoService.__obtener_ficha_alumno(alumno)
+     documento = obtener_tipo_documento(tipo)
+     if not documento:
+        return None 
+     return documento.generar(
+        carpeta='fichas',
+        plantilla=f'ficha_{tipo}',
+        context=context
+     )
      
   @staticmethod
   def __obtener_fecha_actual():
     fecha_actual = datetime.datetime.now()
     fecha_str = fecha_actual.strftime('%d de %B de %Y')
     return fecha_str
+  
   @staticmethod
   def __obtener_alumno(alumno: Alumno) -> dict:
      especialidad = alumno.especialidad
@@ -65,3 +81,15 @@ class AlumnoService:
         "logo_ministerio": logo_ministerio,
         "logo_utn": logo_utn
      }
+
+  @staticmethod
+  def __obtener_ficha_alumno(alumno: Alumno) -> dict:
+    especialidad = alumno.especialidad
+    facultad = especialidad.facultad
+    return {
+      "nombre":alumno.nombre,
+      "apellido": alumno.apellido,
+      "nro de Legajo": alumno.nroLegajo,
+      "especialidad": especialidad,
+      "facultad": facultad
+    }

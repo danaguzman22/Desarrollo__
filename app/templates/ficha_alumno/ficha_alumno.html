@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <style>
+        .justificar {
+            text-align: justify;
+        }
+        .datos {
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        .titulo {
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-bottom: 20px;
+        }
+        .logo {
+            height: 60px;
+            margin-right: 20px;
+        }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha de Alumno: {{apellido}} {{nombre}}</title>
+</head>
+<body>
+    <img class="logo" src="/static/img/logo-ministerio.png">
+    <img class="logo" src="/static/img/logo-utn.png">
+    <div class="titulo">Ficha de Alumno</div>
+    <div class="datos">
+        <strong>Apellido y Nombre:</strong> {{apellido}}, {{nombre}}<br>
+        <strong>Tipo y N° de Documento:</strong> {{tipoDocumento}}: {{nroDocumento}}<br>
+        <strong>Legajo N°:</strong> {{nroLegajo}}<br>
+        <strong>Especialidad:</strong> {{especialidad.nombre}}<br>
+        <strong>Facultad:</strong> {{facultad.nombre}}<br>
+        <strong>Universidad:</strong> {{facultad.universidad.nombre}}<br>
+        <strong>Ciudad:</strong> {{facultad.ciudad}}<br>
+        <strong>Fecha de nacimiento:</strong> {{fechaNacimiento}}<br>
+        <strong>Correo electrónico:</strong> {{email}}<br>
+        <strong>Teléfono:</strong> {{telefono}}<br>
+    </div>
+    <p class="justificar">
+        Esta ficha contiene los datos personales y académicos del alumno para uso institucional.
