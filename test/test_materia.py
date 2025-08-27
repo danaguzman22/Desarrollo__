@@ -3,6 +3,7 @@ from flask import current_app
 from app import create_app, db
 from app.models import Materia
 from app.services import MateriaService
+from test.helper import build_materia
 import os
 
 class CartTestCase(unittest.TestCase):
@@ -24,13 +25,7 @@ class CartTestCase(unittest.TestCase):
 
 
     def test_materia(self):
-        materia = Materia()
-        materia.nombre = 'Algebra y geometria'
-        materia.diseno_curricular = 'diseno curricular'
-        materia.horas_dictadas = '36'
-        materia.promocional = True
-        materia.nivel = '1'
-          
+        materia= build_materia(self)          
         self.assertEqual(materia.nombre, 'Algebra y geometria')
         self.assertEqual(materia.diseno_curricular, 'diseno curricular')
         self.assertEqual(materia.horas_dictadas, '36')
@@ -84,13 +79,8 @@ class CartTestCase(unittest.TestCase):
         self.assertIsNone(materia_encontrada)
 
     def __nueva_materia(self):
-        return Materia(
-            nombre= 'Algebra y geometria',
-            diseno_curricular = 'diseno curricular',
-            horas_dictadas = '36',
-            promocional = True,
-            nivel = '1',
-        )
+        materia = build_materia(self)
+        return materia
 
 
 if __name__ == '__main__':
